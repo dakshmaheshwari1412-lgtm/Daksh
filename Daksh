@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Little Request 💌</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  color: white;
+  background:
+    radial-gradient(circle at top, #4b285d, #1b1024 65%);
+}
+
+.card {
+  width: min(90%, 430px);
+  padding: 40px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  animation: appear 1s ease;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.8;
+  color: #eaddeb;
+  margin-bottom: 22px;
+}
+
+button {
+  border: none;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffd6e8, #cdb8ff);
+  color: #301b36;
+  box-shadow: 0 0 25px rgba(255,180,220,.4);
+  transition: .25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear forwards;
+  opacity: .7;
+  pointer-events: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: .8;
+  }
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.small {
+  font-size: .8rem;
+  opacity: .6;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="first">
+    <h1>One Little Request… 🥺💌</h1>
+    <p>
+      I have something small to ask you.
+    </p>
+    <button onclick="openCard()">Open 💗</button>
+  </div>
+
+  <div id="second" class="hidden">
+    <h1>Just One Thing 🎥</h1>
+
+    <p>
+      If you're comfortable, please send me a short video of yourself —
+      just being natural and yourself. 😊
+    </p>
+
+    <p>
+      I'd love to see your smile, hear your voice,
+      and know how you're doing.
+    </p>
+
+    <p>
+      No pressure at all. Only if you're comfortable. ❤️
+    </p>
+
+    <button onclick="finish()">Okay? 💌</button>
+  </div>
+
+  <div id="third" class="hidden">
+    <h1>Thank You ❤️</h1>
+
+    <p>
+      Just be yourself. That's more than enough. 😊
+    </p>
+
+    <p>
+      Whenever you're comfortable, send it.
+    </p>
+
+    <div class="small">Made with ❤️</div>
+  </div>
+
+</div>
+
+<script>
+
+function openCard() {
+  document.getElementById("first").classList.add("hidden");
+  document.getElementById("second").classList.remove("hidden");
+}
+
+function finish() {
+  document.getElementById("second").classList.add("hidden");
+  document.getElementById("third").classList.remove("hidden");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML =
+    ["💗","💕","🩷","♡","💓"][Math.floor(Math.random()*5)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize =
+    (14 + Math.random() * 18) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 7000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
